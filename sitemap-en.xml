@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tttest.hive42.cz/en/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/services/delivery-management/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/delivery-management/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/delivery-management/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/leistungen/delivery-management/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/sluzby/delivery-management/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/services/product-management/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/product-management/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/product-management/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/leistungen/produktmanagement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/sluzby/product-management/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/services/agile-transformation/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/agilni-transformace/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/agile-transformation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/leistungen/agile-transformation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/sluzby/agilni-transformace/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/services/scrum/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/scrum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/scrum/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/leistungen/scrum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/sluzby/scrum/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/case-studies/metro-iss/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/metro-iss/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/metro-iss/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/fallstudien/metro-iss/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/pripadove-studie/metro-iss/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/case-studies/bmw-mini/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/bmw-mini/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/bmw-mini/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/fallstudien/bmw-mini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/pripadove-studie/bmw-mini/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/case-studies/adecco/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/adecco/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/adecco/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/fallstudien/adecco/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/pripadove-studie/adecco/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/case-studies/hoppygo/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/hoppygo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/hoppygo/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/fallstudien/hoppygo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/pripadove-studie/hoppygo/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/case-studies/ebay/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/ebay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/ebay/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/fallstudien/ebay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/pripadove-studie/ebay/"/>
+  </url>
+  <url>
+    <loc>https://tttest.hive42.cz/en/privacy/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/ochrana-osobnich-udaju/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tttest.hive42.cz/de/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tttest.hive42.cz/ochrana-osobnich-udaju/"/>
+  </url>
+</urlset>
