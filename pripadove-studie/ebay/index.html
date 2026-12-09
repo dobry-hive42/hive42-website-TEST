@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs" style=""><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.H42_SITE={"page": "case-ebay", "lang": "cs", "prod": false, "form": "https://script.google.com/macros/s/AKfycbw9IVmll6bNxJfT5f-IUKdG-N3biyy8r1u2xTQRwJM-TPCWvAez51VIDNhAPr6lVJbnmA/exec"}</script>
+<html lang="cs" class="formlive" style=""><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.H42_SITE={"page": "case-ebay", "lang": "cs", "prod": false, "form": "https://script.google.com/macros/s/AKfycbw9IVmll6bNxJfT5f-IUKdG-N3biyy8r1u2xTQRwJM-TPCWvAez51VIDNhAPr6lVJbnmA/exec"}</script>
 <title>eBay Enterprise: pražské delivery centrum | Martin Dobrý · Hive42</title>
 <meta name="description" content="Pomáhal jsem škálovat pražské delivery centrum a rozšířit kampaňovou delivery pro eBay z EU na globální pokrytí.">
 <link rel="canonical" href="https://tttest.hive42.cz/pripadove-studie/ebay/">
@@ -233,7 +233,7 @@ textarea{min-height:110px;resize:vertical}
 [aria-invalid="true"]{border:2px solid var(--err)}
 .subj{font:400 12px/1.4 var(--f-mono);color:var(--muted)}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-html.prod .subj{display:none}
+html.prod .subj,html.formlive .subj{display:none}
 
 /* subpages */
 .page .wrap{padding-block:32px 48px}
@@ -1024,6 +1024,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.panel){st.panel=
 /* contact form (H9): POST as text/plain JSON to the Apps Script web app (no CORS preflight);
    the recipient address lives only in the script's properties. Prototype without SITE.form keeps the demo message. */
 const FORM_URL=window.__H42_FORM_TEST||(SITE&&SITE.form)||"";
+if(FORM_URL)document.documentElement.classList.add("formlive");
 const FDRAFT="h42form",FIELDS=["name","company","email","message"];let fT0=Date.now(),fBusy=false;
 function saveDraft(){try{const f=$("#cform");sessionStorage.setItem(FDRAFT,JSON.stringify(Object.fromEntries(FIELDS.map(k=>[k,f[k].value]))))}catch(e){}}
 function loadDraft(){try{const d=JSON.parse(sessionStorage.getItem(FDRAFT)||"null");if(d){const f=$("#cform");FIELDS.forEach(k=>{if(d[k]&&!f[k].value)f[k].value=d[k]})}}catch(e){}}
