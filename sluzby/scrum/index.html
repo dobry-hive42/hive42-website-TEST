@@ -781,7 +781,21 @@ function gaApply(){if(!GA_ID)return;const an=!!(ck&&ck.an);
  else if(!an&&gaOn){gaOn=false;gtagQ("consent","update",{analytics_storage:"denied"});
   document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>{const d=location.hostname.replace(/^www\./,"");
    [location.hostname,"."+d].forEach(dm=>document.cookie=n+"=; Max-Age=0; path=/; domain="+dm);document.cookie=n+"=; Max-Age=0; path=/"})}}
-function gaEvent(name){if(gaOn)gtagQ("event",name)}
+function gaEvent(name,params){if(gaOn)gtagQ("event",name,params||{})}
+/* GA5 (9. 12. 2026): what people click – menu, CTA and other links/buttons, language switch, filters, case detail.
+   Capture phase, so the event is recorded before the page re-renders or navigates. Labels are site texts, never form input. */
+function gaLabel(el){return (el.textContent||el.getAttribute("aria-label")||"").replace(/\s+/g," ").trim().slice(0,60)}
+document.addEventListener("click",e=>{if(!gaOn||!e.target.closest)return;const el=e.target.closest("a,button");if(!el)return;
+ const sec=(el.closest("section[id],main,footer,header")||{}).id||"";const href=el.getAttribute("href")||"";
+ if(el.closest("#ck,#cform,#adm,#admPanel"))return;
+ if(el.matches(".lang button[data-lang]"))return gaEvent("language_switch",{language_from:st.lang,language_to:el.dataset.lang});
+ if(el.closest("nav.main"))return gaEvent("menu_click",{link_url:href,link_text:gaLabel(el)});
+ if(el.matches(".fbtn"))return gaEvent("filter_open",{filter_group:el.dataset.g});
+ if(el.matches(".toggle"))return gaEvent("case_detail",{case_id:el.dataset.id,action:el.getAttribute("aria-expanded")==="true"?"close":"open"});
+ if(el.matches(".btn,.linkbtn"))return gaEvent("cta_click",{link_url:href,link_text:gaLabel(el),section:sec});
+ gaEvent("ui_click",{element:el.tagName.toLowerCase(),link_url:href,link_text:gaLabel(el),section:sec})},true);
+document.addEventListener("change",e=>{if(!gaOn)return;const i=e.target;if(i&&i.matches&&i.matches("#panel .opt input"))
+ gaEvent("filter_select",{filter_group:st.panel||"",filter_value:i.dataset.v||"",selected:i.checked?"yes":"no"})},true);
 gaApply();
 function saveCk(an,mk){ck={v:CK_VER,an:!!an,mk:!!mk,ts:new Date().toISOString()};try{localStorage.setItem(CK_KEY,JSON.stringify(ck))}catch(e){}
  /* Google tag: see gaApply() above (GA1 basic consent mode) */
