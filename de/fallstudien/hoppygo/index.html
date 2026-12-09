@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="formlive" style=""><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.H42_SITE={"page": "case-hoppygo", "lang": "de", "prod": false, "form": "https://script.google.com/macros/s/AKfycbw9IVmll6bNxJfT5f-IUKdG-N3biyy8r1u2xTQRwJM-TPCWvAez51VIDNhAPr6lVJbnmA/exec"}</script>
+<html lang="de" class="formlive" style=""><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.H42_SITE={"page": "case-hoppygo", "lang": "de", "prod": false, "form": "https://script.google.com/macros/s/AKfycbw9IVmll6bNxJfT5f-IUKdG-N3biyy8r1u2xTQRwJM-TPCWvAez51VIDNhAPr6lVJbnmA/exec", "ga": ""}</script>
 <title>HoppyGo: von der Idee zum Marktführer | Martin Dobry · Hive42</title>
 <meta name="description" content="Das DigiLab war das Innovationslabor von ŠKODA AUTO (Volkswagen-Konzern), aus dem Startups wie HoppyGo und BeRider hervorgingen. HoppyGo von der Idee zur Nummer 1 im tschechischen P2P-Carsharing geführt und das Labor von 6 auf über 30 Personen mit aufgebaut.">
 <link rel="canonical" href="https://tttest.hive42.cz/de/fallstudien/hoppygo/">
@@ -769,9 +769,23 @@ const LG={"cs": {"smHome": "Úvodní stránka", "smLegal": "Právní informace",
 const CK_MARKETING=false;
 const CK_KEY="h42consent",CK_VER=1;let ck=null,ckSet=false;
 try{const v=JSON.parse(localStorage.getItem(CK_KEY));if(v&&v.v===CK_VER)ck=v}catch(e){}
+/* GA4, basic consent mode (GA1, 9. 12. 2026): the Google tag is not loaded at all until analytics consent;
+   then defaults (all denied) + update (analytics granted). Withdrawal sends "denied" and removes the _ga cookies. */
+const GA_ID=window.__H42_GA_TEST||(window.H42_SITE&&window.H42_SITE.ga)||"";let gaOn=false;
+const gtagQ=function(){(window.dataLayer=window.dataLayer||[]).push(arguments)};
+function gaApply(){if(!GA_ID)return;const an=!!(ck&&ck.an);
+ if(an&&!gaOn){gaOn=true;window.gtag=gtagQ;
+  gtagQ("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});
+  gtagQ("consent","update",{analytics_storage:"granted"});gtagQ("js",new Date());gtagQ("config",GA_ID);
+  const sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);document.head.appendChild(sc)}
+ else if(!an&&gaOn){gaOn=false;gtagQ("consent","update",{analytics_storage:"denied"});
+  document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>{const d=location.hostname.replace(/^www\./,"");
+   [location.hostname,"."+d].forEach(dm=>document.cookie=n+"=; Max-Age=0; path=/; domain="+dm);document.cookie=n+"=; Max-Age=0; path=/"})}}
+function gaEvent(name){if(gaOn)gtagQ("event",name)}
+gaApply();
 function saveCk(an,mk){ck={v:CK_VER,an:!!an,mk:!!mk,ts:new Date().toISOString()};try{localStorage.setItem(CK_KEY,JSON.stringify(ck))}catch(e){}
- /* on launch: gtag("consent","update",{analytics_storage:an?"granted":"denied",ad_storage:mk?"granted":"denied",ad_user_data:mk?"granted":"denied",ad_personalization:mk?"granted":"denied"}) */
- $("#ck").hidden=true;ckSet=false;ckOffset()}
+ /* Google tag: see gaApply() above (GA1 basic consent mode) */
+ $("#ck").hidden=true;ckSet=false;ckOffset();gaApply()}
 function openCk(settings){ckSet=!!settings;renderCk();$("#ck").hidden=false;if(typeof ckOffset==="function")ckOffset()}
 function renderCk(){const b=$("#ckBox");if(!b)return;const an=ck?ck.an:false,mk=ck?ck.mk:false;
  b.innerHTML=`<h2 id="ckT">${esc(t("ckT"))}</h2><p>${esc(t(CK_MARKETING?"ckPMk":"ckP"))} <a href="#privacy">${esc(t("privT"))}</a></p>`+
@@ -1050,7 +1064,7 @@ $("#cform").addEventListener("submit",async e=>{e.preventDefault();const f=e.tar
  if(!FORM_URL){n.textContent=t("fOk");return}
  if(fBusy)return;fBusy=true;btn.disabled=true;btn.textContent=t("fSending");n.textContent=t("fSending");
  try{const r=await fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...v,lang:st.lang,page:location.pathname,hp:f.website.value,ms:Date.now()-fT0})});
-  const j=await r.json();if(j.ok){n.textContent=t("fSent");f.reset();try{sessionStorage.removeItem(FDRAFT)}catch(e){}}else{n.textContent=t("fFail");n.classList.add("bad")}}
+  const j=await r.json();if(j.ok){n.textContent=t("fSent");gaEvent("generate_lead");f.reset();try{sessionStorage.removeItem(FDRAFT)}catch(e){}}else{n.textContent=t("fFail");n.classList.add("bad")}}
  catch(err){n.textContent=t("fFail");n.classList.add("bad")}
  finally{fBusy=false;btn.disabled=false;btn.textContent=t("fSend")}});
 window.addEventListener("hashchange",()=>{if(IGNH&&location.hash===IGNH){IGNH=null;return}IGNH=null;route()});
