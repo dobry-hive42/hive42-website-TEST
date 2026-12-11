@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tttest.hive42.cz/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/"/>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/sluzby/delivery-management/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/delivery-management/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/delivery-management/"/>
@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/sluzby/product-management/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/product-management/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/product-management/"/>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/sluzby/agilni-transformace/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/agilni-transformace/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/agile-transformation/"/>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/sluzby/scrum/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/sluzby/scrum/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/services/scrum/"/>
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/pripadove-studie/metro-iss/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/metro-iss/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/metro-iss/"/>
@@ -57,7 +57,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/pripadove-studie/bmw-mini/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/bmw-mini/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/bmw-mini/"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/pripadove-studie/adecco/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/adecco/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/adecco/"/>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/pripadove-studie/hoppygo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/hoppygo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/hoppygo/"/>
@@ -84,7 +84,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/pripadove-studie/ebay/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/pripadove-studie/ebay/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/case-studies/ebay/"/>
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://tttest.hive42.cz/ochrana-osobnich-udaju/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://tttest.hive42.cz/ochrana-osobnich-udaju/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tttest.hive42.cz/en/privacy/"/>
