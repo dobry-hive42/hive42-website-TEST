@@ -164,6 +164,7 @@ section h2{font-size:clamp(22px,3vw,30px)}
 .foot-line{display:flex;gap:6px 18px;flex-wrap:wrap}
 .foot-line a{color:var(--muted)}.foot-line a:hover{color:var(--ink)}
 .foot-line button{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.foot-line button:hover{color:var(--ink)}
+#admGo{cursor:pointer} /* hidden entry to the admin page: looks like plain text on purpose (decisions H14) */
 .ck{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px))}
 .ck .box{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;display:grid;gap:10px}
 .ck h2{font-size:17px}
@@ -424,7 +425,7 @@ footer{padding-block:28px;color:var(--muted);font-size:13px;border-top:1px solid
  <div class="cols"><div class="block"><h3>Context</h3><p>ŠKODA AUTO DigiLab, the innovation lab of ŠKODA AUTO (Volkswagen Group), tested new mobility services the startup way.</p><h3>Challenge</h3><p>Turn a P2P car sharing idea into a live product inside a corporate group and prove the business case.</p><h3>What I did</h3><ul><li>PM and PO with a dedicated Scrum team: concept, PoC, MVP, web and mobile app</li><li>Business case, KPIs, supplier management and board approval of the ŠKODA AUTO investment</li><li>As COO of DigiLab: introduced agile, IT migration with an ISO 27001 audit, team hiring; member of the HoppyGo Supervisory Board</li></ul><h3>Result</h3><p>HoppyGo became the #1 P2P car sharing in the Czech Republic, expanded abroad and was named among the top 5 fastest growing companies in Deloitte Technology Fast 50 CE 2022.</p></div>
  <aside class="side"><div><div class="k">Role</div><div class="v">Senior PM &amp; Co-Founder, later COO</div></div><div><div class="k">Years</div><div class="v">2017 – 2019</div></div><div><div class="k">Role and tools</div><div class="v">Scrum · Kanban · Lean · ISO 27001</div></div><div><div class="k">Services</div><div class="v"><a href="/en/services/product-management/">Product Management</a><br><a href="/en/services/agile-transformation/">Agile Transformation</a><br><a href="/en/services/scrum/">Scrum (SM, PO)</a></div></div><a class="btn" href="/en/#contact">Let's discuss</a></aside></div></div></div>
 </main>
-<footer><div class="wrap"><div class="foot-line"><span>© 2026 Hive42 s.r.o. · <span data-i="footer">Prague</span></span><a href="/en/privacy/" data-i="privT">Privacy policy</a><button type="button" class="ck-open" data-i="ckFoot">Cookie settings</button></div></div></footer>
+<footer><div class="wrap"><div class="foot-line"><span><span id="admGo" aria-hidden="true">©</span> 2026 Hive42 s.r.o. · <span data-i="footer">Prague</span></span><a href="/en/privacy/" data-i="privT">Privacy policy</a><button type="button" class="ck-open" data-i="ckFoot">Cookie settings</button></div></div></footer>
 <div class="adm" id="adm">
  <div class="adm-panel" id="admPanel" hidden="" role="region" aria-label="Admin">
   <section class="adm-sec"><h3 data-a="hProto">Prototype</h3><p id="protoMsg"><b>Prototype v4 (K4)</b> · CS / EN / DE · separate pages for services and case studies, cookies and privacy (draft) · DE awaits native-speaker review (W6)</p></section>
@@ -956,6 +957,10 @@ $("#cform").addEventListener("submit",async e=>{e.preventDefault();const f=e.tar
 window.addEventListener("hashchange",()=>{if(IGNH&&location.hash===IGNH){IGNH=null;return}IGNH=null;route()});
 setInternal(!(SITE&&SITE.prod)); /* prototype and test: admin tools live in the Admin panel; production has none (R5, H6) */
 if(SITE&&SITE.prod)$("#adm").style.display="none";
+/* H14 (11. 12. 2026): the © in the footer opens the admin page (Apps Script web app, access "only myself", so Google
+   sign-in of the owner account guards it). No <a href>: not crawled, not in sitemaps, not focusable, no GA outbound click. */
+const ADMIN_URL="https://script.google.com/a/macros/hive42.cz/s/AKfycbw_KDNWGtiOpEKk95CFRrOu7iREYEe7aW8tI65iQI_Eyz8lW_62CmGSUmA__loerjyVgg/exec";
+$("#admGo").addEventListener("click",()=>window.open(ADMIN_URL,"_blank","noopener"));
 /* static site: #hash links become real URLs (sub pages) or point to the home page sections */
 function siteHref(href){const key=href.slice(1).split(/[?~]/)[0],P=PATHS[st.lang];
  if(key===""||key==="home")return P.home;if(P[key])return P[key];if(key==="links")return null;

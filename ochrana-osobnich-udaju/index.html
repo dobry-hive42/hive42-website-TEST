@@ -164,6 +164,7 @@ section h2{font-size:clamp(22px,3vw,30px)}
 .foot-line{display:flex;gap:6px 18px;flex-wrap:wrap}
 .foot-line a{color:var(--muted)}.foot-line a:hover{color:var(--ink)}
 .foot-line button{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.foot-line button:hover{color:var(--ink)}
+#admGo{cursor:pointer} /* hidden entry to the admin page: looks like plain text on purpose (decisions H14) */
 .ck{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px))}
 .ck .box{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;display:grid;gap:10px}
 .ck h2{font-size:17px}
@@ -421,7 +422,7 @@ footer{padding-block:28px;color:var(--muted);font-size:13px;border-top:1px solid
 
 <div id="pg-sub" class="page"><div class="wrap" id="subWrap"><a class="back" href="/">← Zpět na úvod</a><span class="eyebrow">Právní informace</span><h1>Ochrana osobních údajů</h1><p class="lead">Platné od 9. 12. 2026</p><div class="legal"><h2>Správce</h2><p>Správcem osobních údajů je Hive42 s.r.o., IČO 07859490, se sídlem Bedlová 61, Pitkovice, 104 00 Praha 22, zapsaná v obchodním rejstříku vedeném Městským soudem v Praze, oddíl C, vložka 308220. Kontaktovat mě můžete přes formulář na tomto webu.</p><h2>Kontaktní formulář</h2><p>Zpracovávám jméno, firmu, e-mail a text zprávy, abych mohl odpovědět na vaši poptávku a jednat o případné spolupráci. Právním základem je jednání o smlouvě a oprávněný zájem. Zprávy uchovávám nejdéle 2 roky od poslední komunikace, pokud z nich nevznikne smluvní vztah.</p><h2>Cookies a měření</h2><p>Nezbytné cookies ukládají vaši volbu cookies. Analytické cookies (Google Analytics 4) se načtou jen s vaším souhlasem; do té doby se měřicí skript nespustí a Googlu se nic neodešle (Google Consent Mode v2, základní režim). Souhlas můžete kdykoli změnit nebo odvolat pod odkazem Nastavení cookies v patičce. Google Analytics používá cookies _ga a _ga_62CP4B215Q, které se ve vašem prohlížeči uchovávají nejdéle 2 roky. Měří, jak web procházíte (zobrazené stránky a kliknutí). Údaje o jednotlivých návštěvách uchovává Google 14 měsíců a pak je automaticky smaže; souhrnné statistiky bez vazby na konkrétního návštěvníka zůstávají.</p><h2>Příjemci a předání mimo EU</h2><p>Údaje zpracovávají poskytovatelé hostingu webu (GitHub, Inc.) a odesílání formuláře (Google Ireland Ltd., Google Workspace) a s vaším souhlasem Google Ireland Ltd. (Google Analytics). Případné předání do USA probíhá na základě rámce EU-US Data Privacy Framework nebo standardních smluvních doložek.</p><h2>Vaše práva</h2><p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování a přenositelnost a právo vznést námitku. Souhlas s cookies můžete kdykoli odvolat. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (uoou.gov.cz).</p><p class="note">Návrh textu pro prototyp. Před spuštěním doplnit zbývající údaje v hranatých závorkách a nechat zkontrolovat (W9).</p><p style="margin-top:16px"><button type="button" class="btn ghost ck-open2">Nastavení cookies</button></p></div></div></div>
 </main>
-<footer><div class="wrap"><div class="foot-line"><span>© 2026 Hive42 s.r.o. · <span data-i="footer">Praha</span></span><a href="/ochrana-osobnich-udaju/" data-i="privT">Ochrana osobních údajů</a><button type="button" class="ck-open" data-i="ckFoot">Nastavení cookies</button></div></div></footer>
+<footer><div class="wrap"><div class="foot-line"><span><span id="admGo" aria-hidden="true">©</span> 2026 Hive42 s.r.o. · <span data-i="footer">Praha</span></span><a href="/ochrana-osobnich-udaju/" data-i="privT">Ochrana osobních údajů</a><button type="button" class="ck-open" data-i="ckFoot">Nastavení cookies</button></div></div></footer>
 <div class="adm" id="adm">
  <div class="adm-panel" id="admPanel" hidden="" role="region" aria-label="Admin">
   <section class="adm-sec"><h3 data-a="hProto">Prototyp</h3><p id="protoMsg"><b>Prototyp v4 (K4)</b> · CS / EN / DE · samostatné stránky služeb a studií, cookies a ochrana údajů (návrh) · DE čeká na kontrolu rodilým mluvčím (W6)</p></section>
@@ -953,6 +954,10 @@ $("#cform").addEventListener("submit",async e=>{e.preventDefault();const f=e.tar
 window.addEventListener("hashchange",()=>{if(IGNH&&location.hash===IGNH){IGNH=null;return}IGNH=null;route()});
 setInternal(!(SITE&&SITE.prod)); /* prototype and test: admin tools live in the Admin panel; production has none (R5, H6) */
 if(SITE&&SITE.prod)$("#adm").style.display="none";
+/* H14 (11. 12. 2026): the © in the footer opens the admin page (Apps Script web app, access "only myself", so Google
+   sign-in of the owner account guards it). No <a href>: not crawled, not in sitemaps, not focusable, no GA outbound click. */
+const ADMIN_URL="https://script.google.com/a/macros/hive42.cz/s/AKfycbw_KDNWGtiOpEKk95CFRrOu7iREYEe7aW8tI65iQI_Eyz8lW_62CmGSUmA__loerjyVgg/exec";
+$("#admGo").addEventListener("click",()=>window.open(ADMIN_URL,"_blank","noopener"));
 /* static site: #hash links become real URLs (sub pages) or point to the home page sections */
 function siteHref(href){const key=href.slice(1).split(/[?~]/)[0],P=PATHS[st.lang];
  if(key===""||key==="home")return P.home;if(P[key])return P[key];if(key==="links")return null;

@@ -164,6 +164,7 @@ section h2{font-size:clamp(22px,3vw,30px)}
 .foot-line{display:flex;gap:6px 18px;flex-wrap:wrap}
 .foot-line a{color:var(--muted)}.foot-line a:hover{color:var(--ink)}
 .foot-line button{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.foot-line button:hover{color:var(--ink)}
+#admGo{cursor:pointer} /* hidden entry to the admin page: looks like plain text on purpose (decisions H14) */
 .ck{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:0 max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px))}
 .ck .box{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:16px 18px;display:grid;gap:10px}
 .ck h2{font-size:17px}
@@ -421,7 +422,7 @@ footer{padding-block:28px;color:var(--muted);font-size:13px;border-top:1px solid
 
 <div id="pg-sub" class="page"><div class="wrap" id="subWrap"><a class="back" href="/en/">← Back to home</a><span class="eyebrow">Legal</span><h1>Privacy policy</h1><p class="lead">Effective from 9 December 2026</p><div class="legal"><h2>Controller</h2><p>The controller of personal data is Hive42 s.r.o., company ID 07859490, registered office Bedlová 61, Pitkovice, 104 00 Prague 22, Czech Republic, registered in the Commercial Register kept by the Municipal Court in Prague, section C, file 308220. You can contact me via the form on this website.</p><h2>Contact form</h2><p>I process your name, company, e-mail and message to reply to your enquiry and discuss a possible collaboration. The legal basis is steps prior to entering into a contract and legitimate interest. I keep messages for no longer than 2 years after our last communication unless a contract follows.</p><h2>Cookies and analytics</h2><p>Necessary cookies store your cookie choice. Analytics cookies (Google Analytics 4) load only with your consent; until then the measurement script does not run and nothing is sent to Google (Google Consent Mode v2, basic mode). You can change or withdraw consent at any time via Cookie settings in the footer. Google Analytics uses the cookies _ga and _ga_62CP4B215Q, which stay in your browser for up to 2 years. They measure how you move through the site (pages viewed and clicks). Google keeps data on individual visits for 14 months and then deletes it automatically; aggregated statistics not linked to any individual visitor remain.</p><h2>Recipients and transfers outside the EU</h2><p>Data is processed by the hosting provider (GitHub, Inc.) and the form-delivery provider (Google Ireland Ltd., Google Workspace) and, with your consent, by Google Ireland Ltd. (Google Analytics). Any transfer to the USA relies on the EU-US Data Privacy Framework or standard contractual clauses.</p><h2>Your rights</h2><p>You have the right to access, rectify and erase your data, to restrict processing, to data portability and to object. You can withdraw cookie consent at any time. You may lodge a complaint with the Czech Office for Personal Data Protection (uoou.gov.cz).</p><p class="note">Draft text for the prototype. Before launch, fill in the remaining items in square brackets and have it reviewed (W9).</p><p style="margin-top:16px"><button type="button" class="btn ghost ck-open2">Cookie settings</button></p></div></div></div>
 </main>
-<footer><div class="wrap"><div class="foot-line"><span>© 2026 Hive42 s.r.o. · <span data-i="footer">Prague</span></span><a href="/en/privacy/" data-i="privT">Privacy policy</a><button type="button" class="ck-open" data-i="ckFoot">Cookie settings</button></div></div></footer>
+<footer><div class="wrap"><div class="foot-line"><span><span id="admGo" aria-hidden="true">©</span> 2026 Hive42 s.r.o. · <span data-i="footer">Prague</span></span><a href="/en/privacy/" data-i="privT">Privacy policy</a><button type="button" class="ck-open" data-i="ckFoot">Cookie settings</button></div></div></footer>
 <div class="adm" id="adm">
  <div class="adm-panel" id="admPanel" hidden="" role="region" aria-label="Admin">
   <section class="adm-sec"><h3 data-a="hProto">Prototype</h3><p id="protoMsg"><b>Prototype v4 (K4)</b> · CS / EN / DE · separate pages for services and case studies, cookies and privacy (draft) · DE awaits native-speaker review (W6)</p></section>
@@ -953,6 +954,10 @@ $("#cform").addEventListener("submit",async e=>{e.preventDefault();const f=e.tar
 window.addEventListener("hashchange",()=>{if(IGNH&&location.hash===IGNH){IGNH=null;return}IGNH=null;route()});
 setInternal(!(SITE&&SITE.prod)); /* prototype and test: admin tools live in the Admin panel; production has none (R5, H6) */
 if(SITE&&SITE.prod)$("#adm").style.display="none";
+/* H14 (11. 12. 2026): the © in the footer opens the admin page (Apps Script web app, access "only myself", so Google
+   sign-in of the owner account guards it). No <a href>: not crawled, not in sitemaps, not focusable, no GA outbound click. */
+const ADMIN_URL="https://script.google.com/a/macros/hive42.cz/s/AKfycbw_KDNWGtiOpEKk95CFRrOu7iREYEe7aW8tI65iQI_Eyz8lW_62CmGSUmA__loerjyVgg/exec";
+$("#admGo").addEventListener("click",()=>window.open(ADMIN_URL,"_blank","noopener"));
 /* static site: #hash links become real URLs (sub pages) or point to the home page sections */
 function siteHref(href){const key=href.slice(1).split(/[?~]/)[0],P=PATHS[st.lang];
  if(key===""||key==="home")return P.home;if(P[key])return P[key];if(key==="links")return null;
